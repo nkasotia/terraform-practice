@@ -16,3 +16,13 @@ variable "tags" {
     Owner       = "Nishant"
   }
 }
+
+variable "vnet_name" {
+  description = "Azure virtual Network name"
+  type        = string
+}
+
+variable "vnet_address_space" {
+  description = "Azure vnet address space"
+  type        = list(string)
+}
