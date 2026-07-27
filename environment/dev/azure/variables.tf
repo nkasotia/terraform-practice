@@ -26,3 +26,11 @@ variable "vnet_address_space" {
   description = "Azure vnet address space"
   type        = list(string)
 }
+
+variable "subnets" {
+  description = "Azure Subnets"
+
+  type = map(object({
+    address_prefixes = list(string)
+  }))
+}

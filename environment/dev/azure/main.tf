@@ -16,3 +16,12 @@ module "virtual_network" {
 
   tags = var.tags
 }
+
+module "subnets" {
+  source = "../../../modules/azure/subnet"
+  for_each = var.subnets
+  name = each.key
+  resource_group_name = module.resource_group.name
+  virtual_network_name = module.virtual_network.vnet_name
+  address_prefixes = each.value.address_prefixes
+}
