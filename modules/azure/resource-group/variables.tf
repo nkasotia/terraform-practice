@@ -1,5 +1,5 @@
-variable "name" {
-  description = "Resource Group Name"
+variable "resource_group_name" {
+  description = "Name of Resource Group"
   type = string
 }
 
@@ -10,5 +10,6 @@ variable "location" {
 
 variable "tags" {
   description = "Common Tags"
-  type = string
+  type = map(string)
+  default = {}
 }
