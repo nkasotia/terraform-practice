@@ -1,0 +1,3 @@
+module "nsg" {}
+
+module "asg" {}

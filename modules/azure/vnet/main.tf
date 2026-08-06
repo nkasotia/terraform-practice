@@ -3,7 +3,13 @@ resource "azurerm_virtual_network" "this" {
   location            = var.location
   resource_group_name = var.resource_group_name
   address_space       = var.address_space
-
-  tags = var.tags
-
+  dns_servers         = var.dns_server
+  tags                = var.tags
+  dynamic "ddos_protection_plan" {
+    for_each = var.ddos_protection_plan_id == null ? [] : [1]
+    content {
+      id     = var.ddos_protection_plan_id
+      enable = true
+    }
+  }
 }
