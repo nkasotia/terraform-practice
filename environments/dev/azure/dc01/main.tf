@@ -1,13 +1,13 @@
 module "resource_group" {
   source = "../../../../modules/azure/resource-group"
-  resource_group_name = var.resource_group_name
+  resource_group_name = var.resource_group_name.this
   location = var.location
   tags = var.tags
 }
 
 module "vnet" {
   source = "../../../../modules/azure/vnet"
-  vnet_name = var.vnet_name
+  vnet_name = var.virtual_network_name.this
   address_space = var.address_space
   resource_group_name = module.resource_group.resource_group_name
   location = module.resource_group.location
