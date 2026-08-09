@@ -1,17 +1,11 @@
-output "resource_group_name" {
-
+output "name" {
   value = azurerm_resource_group.this.name
-
 }
 
-output "resource_group_id" {
-
+output "id" {
   value = azurerm_resource_group.this.id
-
 }
 
 output "location" {
-
   value = azurerm_resource_group.this.location
-
 }

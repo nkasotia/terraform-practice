@@ -1,3 +1,10 @@
+#terraform working directory
 .terraform/
+
+# Terraform state
 *.tfstate
 *.tfstate.*
+
+# Terraform lock file
+# Keep this file committed
+#! .terraform.lock.hcl
