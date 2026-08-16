@@ -13,4 +13,9 @@ subnets = {
   "app" = {
     address_prefixes = ["10.10.2.0/24"]
   }
+  "appgw" = {
+    address_prefixes = ["10.10.3.0/24"]
+    delegation_name    = "appgw-delegation"
+    delegation_service = "Microsoft.Network/applicationGateways"
+    }
 }

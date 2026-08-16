@@ -20,6 +20,8 @@ variable "tags" {
 
 variable "subnets" {
   type = map(object({
-    address_prefixes = list(string)
+    address_prefixes   = list(string)
+    delegation_name    = optional(string)
+    delegation_service = optional(string)
   }))
 }
