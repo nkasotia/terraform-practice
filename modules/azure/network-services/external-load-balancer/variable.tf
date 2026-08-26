@@ -23,7 +23,7 @@ variable "backend_pool_name" {
 }
 
 variable "probe_name" {
-  type = string
+  type = number
 }
 
 variable "probe_port" {

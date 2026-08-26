@@ -20,10 +20,10 @@ module "subnets" {
   name                 = each.key
   resource_group_name  = module.resource_group.name
   virtual_network_name = module.vnet.name
-  delegation_name    = each.value.delegation_name
-  delegation_service = each.value.delegation_service
-  address_prefixes = each.value.address_prefixes
-  
+  delegation_name      = each.value.delegation_name
+  delegation_service   = each.value.delegation_service
+  address_prefixes     = each.value.address_prefixes
+
 }
 
 module "nsg" {
