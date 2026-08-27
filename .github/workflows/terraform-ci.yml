@@ -1,0 +1,44 @@
+name: Terraform CI
+
+on:
+  push:
+    paths:
+      - "**/*.tf"
+      - "**/*.tfvars"
+      - ".github/workflows/terraform-ci.yml"
+
+  pull_request:
+    paths:
+      - "**/*.tf"
+      - "**/*.tfvars"
+      - ".github/workflows/terraform-ci.yml"
+
+jobs:
+  terraform-checks:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+
+      - name: Terraform Format Check
+        run: terraform fmt -check -recursive
+
+      - name: Terraform Init - Azure Foundation
+        working-directory: environments/dev/azure
+        run: terraform init -backend=false
+
+      - name: Terraform Validate - Azure Foundation
+        working-directory: environments/dev/azure
+        run: terraform validate
+
+      - name: Terraform Init - DC01
+        working-directory: environments/dev/azure/dc01
+        run: terraform init -backend=false
+
+      - name: Terraform Validate - DC01
+        working-directory: environments/dev/azure/dc01
+        run: terraform validate
