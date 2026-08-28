@@ -20,10 +20,10 @@ module "subnets" {
   name                 = each.key
   resource_group_name  = module.resource_group.name
   virtual_network_name = module.vnet.name
+  delegation_name      = each.value.delegation_name
+  delegation_service   = each.value.delegation_service
+  address_prefixes     = each.value.address_prefixes
 
-
-
-  address_prefixes = each.value.address_prefixes
 }
 
 module "nsg" {
@@ -48,4 +48,19 @@ module "route_table" {
   location            = var.location
   resource_group_name = module.resource_group.name
   tags                = var.tags
+}
+
+module "application_gateway" {
+  source                   = "../../../modules/azure/network-services/application-gateway"
+  application_gateway_name = "appgw-${var.vnet_name}"
+  resource_group_name      = module.resource_group.name
+  location                 = module.resource_group.location
+  subnet_id                = module.subnets["appgw"].subnet_id
+  enable_public_ip         = false
+  public_ip_id             = null
+
+  frontend_port   = 80
+  backend_port    = 80
+  backend_address = "10.10.2.10"
+  tags            = var.tags
 }

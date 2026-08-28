@@ -1,10 +1,36 @@
-#terraform working directory
-.terraform/
+# Terraform working directories
+**/.terraform/*
 
-# Terraform state
+# Terraform state files
 *.tfstate
 *.tfstate.*
 
-# Terraform lock file
-# Keep this file committed
-#! .terraform.lock.hcl
+# Terraform crash logs
+crash.log
+crash.*.log
+
+# Sensitive/local variable files
+*.tfvars
+*.tfvars.json
+
+# Terraform plan files
+*.tfplan
+
+# Local override files
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# CLI configuration
+.terraformrc
+terraform.rc
+
+# Editor/OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Keep Terraform dependency lock files committed
+!.terraform.lock.hcl

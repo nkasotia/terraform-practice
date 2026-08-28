@@ -1,0 +1,10 @@
+admin_username = "azureadmin"
+
+tags = {
+  Environment = "dev"
+  Owner       = "your-name"
+}
+
+# Do NOT store admin_password here.
+# Set it before Terraform execution:
+# $env:TF_VAR_admin_password = "your-password"
