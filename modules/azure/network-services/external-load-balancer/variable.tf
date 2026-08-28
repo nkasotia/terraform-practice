@@ -49,12 +49,12 @@ variable "protocol" {
 variable "nat_rules" {
   type = map(object({
     frontend_port = number
-    backend_port = number
-    protocol = string
+    backend_port  = number
+    protocol      = string
   }))
 }
 
 variable "tags" {
-  type = map(string)
+  type    = map(string)
   default = {}
 }

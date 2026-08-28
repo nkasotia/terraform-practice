@@ -23,11 +23,11 @@ variable "admin_username" {
 }
 
 variable "admin_password" {
-  type = string
+  type      = string
   sensitive = true
 }
 
 variable "tags" {
-  type = map(string)
+  type    = map(string)
   default = {}
 }
