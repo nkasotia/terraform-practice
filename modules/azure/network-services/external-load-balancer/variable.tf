@@ -23,11 +23,11 @@ variable "backend_pool_name" {
 }
 
 variable "probe_name" {
-  type = number
+  type = string
 }
 
 variable "probe_port" {
-  type = string
+  type = number
 }
 
 variable "lb_rule_name" {
